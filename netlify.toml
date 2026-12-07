@@ -1,0 +1,18 @@
+# Netlify: baut die App und liefert sie hinter dem Firmen-Login aus (netlify/edge-functions/gate.ts)
+[build]
+  command = "npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Gehashte Dateien ändern nie ihren Namen -> lange im Browser zwischenspeichern (spart Datenvolumen)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "private, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
