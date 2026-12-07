@@ -39,7 +39,7 @@ Nach **Anmelden** mit dem Firmenkonto arbeitet die App direkt in der geteilten E
 - **Einstellungen → Neue Inventur starten** leert Ist und Chargen-Nr. aller Artikelzeilen.
 
 Voraussetzung: App-Registrierung in Microsoft Entra (Single-Page-Anwendung, Umleitungs-URI
-`https://janssturmaktiv.github.io/Inventur-APP/`, delegierte Berechtigung `Files.ReadWrite.All`).
+`https://<seite>.netlify.app/`, delegierte Berechtigung `Files.ReadWrite.All`).
 
 ## Entwicklung
 
@@ -50,8 +50,17 @@ npm test         # Tests für UDI-Auswertung, Abgleich, Excel-Import und -Rücks
 npm run build    # fertige Web-App in dist/
 ```
 
-Bei jedem Push auf `main` baut GitHub Actions die App und veröffentlicht sie auf GitHub Pages
-(Einstellung: *Settings → Pages → Source: GitHub Actions*).
+## Veröffentlichung (Netlify, privat)
+
+Netlify baut bei jedem Push auf `main` die App (`netlify.toml`). Die Edge Function
+`netlify/edge-functions/gate.ts` (Logik in `netlify/gate-core.ts`) lässt nur Personen durch, die mit
+einem Firmenkonto des eigenen Microsoft-Tenants angemeldet sind; ohne Anmeldung liefert der Server
+weder HTML noch JavaScript aus, nur eine kleine Anmeldeseite. Die Anmeldung gilt 30 Tage
+(Cookie `inv_session`, abmelden über `/auth/logout`). Die Netlify-Adresse muss in Entra als
+Umleitungs-URI (Single-Page-Anwendung) eingetragen sein.
+
+Hinweis: Im kostenlosen Netlify-Plan kostet jede Veröffentlichung 15 von 300 Credits pro Monat.
+GitHub Actions führt nur noch Tests und Build aus.
 
 ## Aufbau
 
